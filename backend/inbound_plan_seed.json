@@ -174,5 +174,41 @@
     ],
     "notes": "Delivered 8/6 and poured 8/18.",
     "raw_text": "8.21.26? / Frisco / Safe Room & ICF Deck / 24-12's / Plus Shoring / Marco / Delivered 8.6.26 / Poured 8.18"
+  },
+  {
+    "source_key": "bracing-inbound-2026-09-08-crowley-hs-addon",
+    "scheduled_date": "2026-09-08T12:00:00Z",
+    "source_date_text": "9.8.26",
+    "date_confirmed": true,
+    "customer_name": "Crowley HS add-on",
+    "job_site": "Crowley",
+    "status": "needs_pickup",
+    "equipment_type": "bracing",
+    "requirements": [
+      "25 × 12 ft stiffbacks",
+      "25 × turnbuckles",
+      "25 × walkboard brackets",
+      "25 × handrails",
+      "70 × extensions"
+    ],
+    "notes": "Add-on for radius walls. Delivered 9.9. Invoice created 9.9-9.22, not sent.",
+    "raw_text": "9.8.26 / Crowley HS / 25 - 12's / 25 TB / 25 wbb / 25 hr / 70 ext"
+  },
+  {
+    "source_key": "bracing-inbound-2026-10-12-red-oak-sample-wall",
+    "scheduled_date": "2026-10-12T12:00:00Z",
+    "source_date_text": "10.12.26???",
+    "date_confirmed": false,
+    "customer_name": "Red Oak sample wall",
+    "job_site": "Red Oak",
+    "status": "needs_pickup",
+    "equipment_type": "bracing",
+    "requirements": [
+      "8 × 16 ft stiffbacks",
+      "8 × extensions",
+      "Sample wall GG&S"
+    ],
+    "notes": "Delivered 9.29 (Jay). Invoice 9.29-10.12. Confirm relation to Red Oak CTE bracing and Red Oak crankup entries.",
+    "raw_text": "10.12.26???/ Red Oak / 8 - 16's / 8 ext / Sample Wall gg&s"
   }
 ]

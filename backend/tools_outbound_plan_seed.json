@@ -1,0 +1,29 @@
+[
+  {
+    "source_key": "tools-outbound-pending-muskogee",
+    "scheduled_date": null,
+    "source_date_text": "Date pending",
+    "date_confirmed": false,
+    "customer_name": "Muskogee tools",
+    "job_site": "Muskogee, OK",
+    "status": "active_rental",
+    "equipment_type": "tools",
+    "requirements": [
+      "2 × cordless drills (Metabo, DeWalt)",
+      "1 × bandsaw (DeWalt)",
+      "1 × rotary laser (Hilti)",
+      "1 × rebar bender (Metabo)",
+      "2 × batteries (Metabo)",
+      "1 × vibrator (DeWalt)",
+      "2 × levels (Stanley, DeWalt)",
+      "2 × hand saws (Stanley, DeWalt)",
+      "1 × rotary laser tripod",
+      "1 × 100 ft tape measure (Milwaukee)",
+      "1 × caulk gun",
+      "2 × foam guns",
+      "Other items: Vibr (truncated in reminder - confirm full list)"
+    ],
+    "notes": "Tools Out reminder has no date and its note ends mid-word ('Other Items: Vibr') - confirm the full tool list and date before relying on this record.",
+    "raw_text": "Muskogee, OK"
+  }
+]

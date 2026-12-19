@@ -14,9 +14,10 @@ def test_inbound_plan_seed_has_all_source_rows_and_stable_keys():
     rows = load_rows()
     keys = [row["source_key"] for row in rows]
 
-    assert len(rows) == 11
+    assert len(rows) == 13
     assert len(keys) == len(set(keys))
     assert all(key.startswith("bracing-inbound-") for key in keys)
+    assert all(row.get("equipment_type", "bracing") == "bracing" for row in rows)
     assert all(row["customer_name"] for row in rows)
     assert all(row["raw_text"] for row in rows)
 

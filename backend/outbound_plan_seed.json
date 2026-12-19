@@ -264,5 +264,227 @@
     "requirements": [],
     "notes": "Waiting on shops. Equipment list not yet provided.",
     "raw_text": "12.14.26? / Anna ISD Harlow ES / Anna / Adrian / Waiting on shops"
+  },
+  {
+    "source_key": "bracing-outbound-2026-09-30-crowley-hs-radius",
+    "scheduled_date": "2026-09-30T12:00:00Z",
+    "source_date_text": "9.30.26",
+    "date_confirmed": true,
+    "customer_name": "Crowley HS Radius",
+    "job_site": "Crowley",
+    "status": "active_rental",
+    "equipment_type": "bracing",
+    "requirements": [
+      "207 × 12 ft stiffbacks (Nudura)",
+      "106 × turnbuckles",
+      "106 × walkboard brackets",
+      "106 × handrails",
+      "82 × extensions",
+      "Gen 2 green (accurate)"
+    ],
+    "notes": "Crowley HS Radius. Load 1 / 9.30. Inbound stage reminder 12.4.26? (possibly done around the 4th) is the same job - move this record's stage, do not duplicate.",
+    "raw_text": "9.30.26 / Crowley / 207 - 12's Nudura / 106 TB / 106 WBB / 106 HR / 82 Ext / Gen 2 green-accurate"
+  },
+  {
+    "source_key": "bracing-outbound-2026-10-06-dallas-steve-v",
+    "scheduled_date": "2026-10-06T12:00:00Z",
+    "source_date_text": "10.6.26",
+    "date_confirmed": true,
+    "customer_name": "Steve V",
+    "job_site": "Dallas",
+    "status": "active_rental",
+    "equipment_type": "bracing",
+    "requirements": [
+      "46 × Reechcraft aluminum 12 ft stiffbacks",
+      "Blue Reechcraft walkboard brackets (count pending)",
+      "Blue Reechcraft handrails (count pending)",
+      "Gen 1 turnbuckles (count pending)",
+      "No extensions",
+      "Anchor bolts (count pending)"
+    ],
+    "notes": "46 @ 4 ft / 32 @ 4 ft 8 in. First lift from slab, second on up off crankups, so only stiffbacks/turnbuckles, no walkboard brackets or handrails from then.",
+    "raw_text": "10.6.26 / Dallas / 46 - RC Almn 12's / Blue RC WBB / Blue RC HR / Gen 1 TB / no ext / Anchor Bolts / Steve V"
+  },
+  {
+    "source_key": "bracing-outbound-2026-10-24-dallas-steve-v",
+    "scheduled_date": "2026-10-24T12:00:00Z",
+    "source_date_text": "10.24.26",
+    "date_confirmed": true,
+    "customer_name": "Steve V",
+    "job_site": "Dallas",
+    "status": "active_rental",
+    "equipment_type": "bracing",
+    "requirements": [
+      "12 × 12 ft stiffbacks (Reechcraft galvanized)",
+      "6 × turnbuckles (Gen 0)"
+    ],
+    "notes": "RC Galv 12's / Gen 0 TB.",
+    "raw_text": "10.24.26 / Dallas / 12 - 12's / 6 TB / Steve V"
+  },
+  {
+    "source_key": "bracing-outbound-2026-11-04-dallas-steve-v",
+    "scheduled_date": "2026-11-04T12:00:00Z",
+    "source_date_text": "11.4.26",
+    "date_confirmed": true,
+    "customer_name": "Steve V",
+    "job_site": "Dallas",
+    "status": "active_rental",
+    "equipment_type": "bracing",
+    "requirements": [
+      "14 × 12 ft stiffbacks (Reechcraft galvanized)",
+      "14 × turnbuckles"
+    ],
+    "notes": "RC Galv 12's.",
+    "raw_text": "11.4.26 / Dallas / 14 - 12's / 14 TB / Steve V"
+  },
+  {
+    "source_key": "bracing-outbound-2026-11-02-joshua-short",
+    "scheduled_date": "2026-11-02T12:00:00Z",
+    "source_date_text": "11.2.26",
+    "date_confirmed": true,
+    "customer_name": "Joshua (short)",
+    "job_site": "Joshua",
+    "status": "needs_follow_up",
+    "equipment_type": "bracing",
+    "requirements": [
+      "10 sets × 16 ft stiffbacks (short - tentative)"
+    ],
+    "notes": "Need to verify site count. May be a shortage note on the Joshua ES job rather than a separate rental - confirm before treating as its own rental.",
+    "raw_text": "11.2.26 / Joshua / short 10 sets 16' / need to verify site count"
+  },
+  {
+    "source_key": "bracing-outbound-2026-11-04-crowley-extensions",
+    "scheduled_date": "2026-11-04T12:00:00Z",
+    "source_date_text": "11.4.26",
+    "date_confirmed": true,
+    "customer_name": "Crowley extensions",
+    "job_site": "Crowley",
+    "status": "active_rental",
+    "equipment_type": "bracing",
+    "requirements": [
+      "120 × extensions (Nudura type)"
+    ],
+    "notes": "",
+    "raw_text": "11.4.26 / Crowley / 120 ext / Nudura type"
+  },
+  {
+    "source_key": "bracing-outbound-2026-11-11-cpu-okc",
+    "scheduled_date": "2026-11-11T12:00:00Z",
+    "source_date_text": "11.11.26?",
+    "date_confirmed": false,
+    "customer_name": "CPU / OKC",
+    "job_site": "Oklahoma City",
+    "status": "needs_confirmation",
+    "equipment_type": "bracing",
+    "requirements": [
+      "80 × 16 ft stiffbacks (stiffbacks only)"
+    ],
+    "notes": "Russ. Inbound stage reminder 12.28.26? (partial to be available 12.15) is the same job - move this record's stage, do not duplicate.",
+    "raw_text": "11.11.26? / CPU / OKC / 80 - 16's SB only / Russ"
+  },
+  {
+    "source_key": "bracing-outbound-2026-12-02-southlake",
+    "scheduled_date": "2026-12-02T12:00:00Z",
+    "source_date_text": "12.2.26",
+    "date_confirmed": true,
+    "customer_name": "Southlake",
+    "job_site": "Southlake",
+    "status": "active_rental",
+    "equipment_type": "bracing",
+    "requirements": [
+      "25 × 10 ft stiffbacks",
+      "25 × turnbuckles (Gen 0 or yellow)",
+      "No walkboard brackets",
+      "No handrails",
+      "Sheer only"
+    ],
+    "notes": "Swapped to RC.",
+    "raw_text": "12.2.26 / Southlake / 25 -10's / 25 Gen 0 or Yellow TB / No Wbb / No Hr / Sheer only"
+  },
+  {
+    "source_key": "bracing-outbound-2026-12-14-kaufman",
+    "scheduled_date": "2026-12-14T12:00:00Z",
+    "source_date_text": "12.14.26?",
+    "date_confirmed": false,
+    "customer_name": "Kaufman",
+    "job_site": "Kaufman",
+    "status": "needs_confirmation",
+    "equipment_type": "bracing",
+    "requirements": [
+      "146 × 16 ft stiffbacks (single pour)",
+      "Gen 1",
+      "11 ft 6 in turnbuckle pin",
+      "Extensions (tentative - count pending)",
+      "15 ft stack"
+    ],
+    "notes": "Marco. 555 linear / 4 corners / 4 tees / 23 openings / parapet after. 3.5 weeks. Need to fab handrails? Load 1: 73 stiffbacks / 74 handrails / 74 walkboard brackets / 74 G-pins. Load 2: (blank in reminder).",
+    "raw_text": "12.14.26? / Kaufman / 16's - 146 single pour / Gen 1 / Marco / 11' 6\" TB pin / Ext? / 15' stack"
+  },
+  {
+    "source_key": "bracing-outbound-2026-12-30-abilne-hs",
+    "scheduled_date": "2026-12-30T12:00:00Z",
+    "source_date_text": "12.30.26?",
+    "date_confirmed": false,
+    "customer_name": "Abilne HS BHA SS",
+    "job_site": "Abilne (spelling as written)",
+    "status": "needs_confirmation",
+    "equipment_type": "bracing",
+    "requirements": [
+      "110 × 20 ft stiffbacks",
+      "Titan Lone Star (tentative)"
+    ],
+    "notes": "32 ft 2 in to deck / 31 ft walls on stem wall. From ? On cranks or 20 ft extensions. Confirm whether this is the Abilene HS crankup site.",
+    "raw_text": "12.30.26? / Abilne HS BHA SS / 110 - 20's / Titan Lone Star / ?"
+  },
+  {
+    "source_key": "bracing-outbound-2026-01-13-weatherford-element",
+    "scheduled_date": "2026-01-13T12:00:00Z",
+    "source_date_text": "1.13.26?",
+    "date_confirmed": false,
+    "customer_name": "Weatherford / Element",
+    "job_site": "Weatherford",
+    "status": "needs_confirmation",
+    "equipment_type": "bracing",
+    "requirements": [
+      "87 × 12 ft stiffbacks if split (tentative)",
+      "Gen 0 (tentative)"
+    ],
+    "notes": "454 linear, 2 main pours with gables, 2nd story with gables. Need to tweak takeoff for gables. Year written .26 among Jan 2027 entries - may be .27; preserved as written, confirm.",
+    "raw_text": "1.13.26? / Weatherford / Element / 87 - 12 if split (454 linear) 2 main pours with gables / 2nd story with gables / Gen 0?"
+  },
+  {
+    "source_key": "bracing-outbound-2027-01-15-dallas-david-v",
+    "scheduled_date": "2027-01-15T12:00:00Z",
+    "source_date_text": "1.15.27?",
+    "date_confirmed": false,
+    "customer_name": "David V",
+    "job_site": "Dallas",
+    "status": "needs_confirmation",
+    "equipment_type": "bracing",
+    "requirements": [
+      "100 × 16 ft stiffbacks (tentative count and size)"
+    ],
+    "notes": "DISD need to do takeoff.",
+    "raw_text": "1.15.27? / Dallas / 100? - 16's? / David V"
+  },
+  {
+    "source_key": "bracing-outbound-2027-01-15-west-orange",
+    "scheduled_date": "2027-01-15T12:00:00Z",
+    "source_date_text": "1.15.27?",
+    "date_confirmed": false,
+    "customer_name": "West Orange TX",
+    "job_site": "West Orange, TX",
+    "status": "needs_confirmation",
+    "equipment_type": "bracing",
+    "requirements": [
+      "30 × 16 ft stiffbacks",
+      "30 × turnbuckles",
+      "On cranks",
+      "No walkboard brackets",
+      "No handrails",
+      "Cornerstone"
+    ],
+    "notes": "4-5 weeks / complex sheer wall.",
+    "raw_text": "1.15.27? / West Orange TX / 30 -16's / 30 TB / on cranks / No Wbb No Hr / Cornerstone"
   }
 ]
