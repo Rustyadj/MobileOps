@@ -1,0 +1,108 @@
+[
+  {
+    "source_key": "crankup-inbound-2026-04-27-princeton",
+    "scheduled_date": "2026-04-27T12:00:00Z",
+    "source_date_text": "4.27.26?",
+    "date_confirmed": false,
+    "customer_name": "Princeton crankup",
+    "job_site": "Princeton",
+    "status": "needs_pickup",
+    "equipment_type": "crankup",
+    "requirements": [
+      "21 towers",
+      "48 bases (24 left, 24 right tentative)",
+      "131 ladders",
+      "130 X braces",
+      "66 guard rail posts",
+      "2 flags",
+      "21 tie backs"
+    ],
+    "notes": "300 ft inside. 18 spare guard rail posts. Count conflict: 7.28 pickup note lists 28 bases / 84 ladders / 90 X braces / 26 guard rail posts / 4 flags / 14 tie backs - confirm what remains.",
+    "raw_text": "Princeton 4.27.26? / 300' inside / 21 towers / 48bases (24 left and 24 right?) / 131 ladders / 130 X braces / 66 guard rail posts / 2 Flags / 21 tie backs"
+  },
+  {
+    "source_key": "crankup-inbound-2026-10-05-rpc-shawnee",
+    "scheduled_date": "2026-10-05T12:00:00Z",
+    "source_date_text": "10.5.26?",
+    "date_confirmed": false,
+    "customer_name": "RPC Shawnee crankup",
+    "job_site": "Shawnee, OK",
+    "status": "needs_pickup",
+    "equipment_type": "crankup",
+    "requirements": [
+      "14 towers",
+      "28 bases (14 left, 14 right)",
+      "84 ladders",
+      "90 X braces",
+      "26 guard rail posts",
+      "4 flags",
+      "14 tie backs",
+      "Forklift swivel"
+    ],
+    "notes": "150 ft outside / 27 ft tentative / 36 ft. Standard Masonry continued with it. 11.11.26 leftovers: 1 rack of 8 / 40 ladders / 40 X braces. 11.19 done / switched to Standard Masonry. Returned from Russ. Overlaps Shawnee outbound/inbound entries - confirm stage before closing.",
+    "raw_text": "RPC 10.5.26? / Shawnee OK 150' Outside / 27? 36' / 14 towers / 28 bases (14 left and 14 right) / 84 ladders / 90 X braces / 26 guard rail posts / 4 Flags / 14 tie backs / forklift swivel"
+  },
+  {
+    "source_key": "crankup-inbound-2026-11-25-cnx-shawnee",
+    "scheduled_date": "2026-11-25T12:00:00Z",
+    "source_date_text": "11.25.26",
+    "date_confirmed": true,
+    "customer_name": "CNX Shawnee crankup (overshipped)",
+    "job_site": "Shawnee, OK",
+    "status": "picked_up_needs_verification",
+    "equipment_type": "crankup",
+    "requirements": [
+      "20 bases overshipped (2.5 racks)",
+      "24 ladders (tentative)",
+      "10 X braces (tentative)",
+      "26 guard rail posts (tentative)",
+      "0 flags",
+      "14 tie backs"
+    ],
+    "notes": "Picked up for Blue Ridge order. Need actual counts.",
+    "raw_text": "CNX 11.25.26 / Shawnee OK / Overshipped 20 bases (2.5) racks / 24?ladders / 10?X braces / 26? guard rail posts / 0 Flags / 14 tie backs"
+  },
+  {
+    "source_key": "crankup-inbound-2026-12-10-standard-masonry-shawnee",
+    "scheduled_date": "2026-12-10T12:00:00Z",
+    "source_date_text": "12.10.26?",
+    "date_confirmed": false,
+    "customer_name": "Standard Masonry Shawnee crankup",
+    "job_site": "Shawnee, OK",
+    "status": "active_rental",
+    "equipment_type": "crankup",
+    "requirements": [
+      "10 towers",
+      "20 bases (10 left, 10 right)",
+      "26 ladders",
+      "35 X braces (tentative)",
+      "20 guard rail posts (tentative)",
+      "4 flags",
+      "14 tie backs",
+      "Forklift swivel"
+    ],
+    "notes": "150 ft outside / 27 ft. Using on brick. Overlaps Shawnee Stadium outbound and RPC inbound entries - confirm whether this is a stage of one of those before treating as separate.",
+    "raw_text": "Standard Masonry 12.10.26? / Shawnee OK 150' Outside / 27' / 10 towers / 20 bases (10 left and 10 right) / 26 ladders / 35?X braces / 20? guard rail posts / 4 Flags / 14 tie backs / forklift swivel"
+  },
+  {
+    "source_key": "crankup-inbound-2026-12-16-carrolton-mezz",
+    "scheduled_date": "2026-12-16T12:00:00Z",
+    "source_date_text": "12.16.26?",
+    "date_confirmed": false,
+    "customer_name": "Carrolton Mezz crankup",
+    "job_site": "Carrolton (spelling as written)",
+    "status": "needs_confirmation",
+    "equipment_type": "crankup",
+    "requirements": [
+      "6 towers",
+      "12 bases (6 left, 6 right)",
+      "36 ladders",
+      "29 X braces",
+      "12 guard rail posts",
+      "2 flags (tentative)",
+      "25 tie backs (tentative)"
+    ],
+    "notes": "36 ft. Smaller counts than the Carrolton outbound record - confirm whether this is a remaining mezzanine subset of that job or separate.",
+    "raw_text": "Carrolton Mezz / 12.16.26? / 36' / 6 towers / 12 bases (6 left and 6 right) / 36 ladders / 29 X braces / 12 guard rail posts / 2 ? Flags / 25? tie backs"
+  }
+]

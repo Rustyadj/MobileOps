@@ -41,6 +41,9 @@ services:
       MCP_ALLOWED_HOSTS: ${MOBILEOPS_HOST:-icfops.srv1427612.hstgr.cloud}
       MCP_ALLOWED_ORIGINS: ${MOBILEOPS_PUBLIC_URL:-https://icfops.srv1427612.hstgr.cloud}
       MCP_CONFIRMATION_SECRET: ${MCP_CONFIRMATION_SECRET:?MCP_CONFIRMATION_SECRET must be set}
+      # Bearer token for POST /api/sync/reminders. Blank disables the sync
+      # endpoint (fail closed); set a long random value to enable it.
+      REMINDERS_SYNC_TOKEN: ${REMINDERS_SYNC_TOKEN:-}
       HERMES_NATHAN_GATEWAY_URL: ${HERMES_NATHAN_GATEWAY_URL:-ws://127.0.0.1:4864/api/ws}
       HERMES_NATHAN_CONNECT_HOST: ${HERMES_NATHAN_CONNECT_HOST:-host.docker.internal}
       HERMES_NATHAN_CONNECT_PORT: ${HERMES_NATHAN_CONNECT_PORT:-4863}

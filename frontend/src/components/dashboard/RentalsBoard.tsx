@@ -12,7 +12,15 @@ import { isDispatchLive, isRentalOpen } from "@/src/domain/status";
 import { colors, radii } from "@/src/theme";
 
 export type BoardRental = { id: string; customer_name: string; job_site: string; start_date: string; due_date?: string | null; status: string };
-type BoardDispatch = NextMovement & { planning_only?: boolean };
+type BoardDispatch = NextMovement & { planning_only?: boolean; equipment_type?: string };
+
+export type EquipmentFilter = "all" | "bracing" | "crankup" | "tools";
+const EQUIPMENT_FILTERS: { key: EquipmentFilter; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "bracing", label: "Bracing" },
+  { key: "crankup", label: "Crankup" },
+  { key: "tools", label: "Tools" },
+];
 
 export type BoardTab = "on_rent" | "going_out" | "pickups" | "verify";
 export type BoardRow = {
@@ -41,10 +49,12 @@ const startOfToday = () => { const d = new Date(); d.setHours(0, 0, 0, 0); retur
 const dateLabel = (value?: string | null) => value ? new Date(value).toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "No date";
 const siteKey = (row: BoardRow) => `${row.customer.trim().toLowerCase()}|${row.site.trim().toLowerCase()}`;
 
-export function buildRentalsBoard(rentals: BoardRental[], dispatches: BoardDispatch[]): Record<BoardTab, BoardRow[]> {
+export function buildRentalsBoard(rentals: BoardRental[], dispatches: BoardDispatch[], equipment: EquipmentFilter = "all"): Record<BoardTab, BoardRow[]> {
   const today = startOfToday();
   const board: Record<BoardTab, BoardRow[]> = { on_rent: [], going_out: [], pickups: [], verify: [] };
-  for (const rental of rentals) {
+  // Inventory-backed rentals carry no equipment_type; they are bracing-era
+  // records, so they show under All/Bracing and hide under Crankup/Tools.
+  for (const rental of equipment === "all" || equipment === "bracing" ? rentals : []) {
     if (!isRentalOpen(rental.status)) continue;
     board.on_rent.push({
       key: `rental-${rental.id}`, kind: "rental", id: rental.id,
@@ -55,6 +65,8 @@ export function buildRentalsBoard(rentals: BoardRental[], dispatches: BoardDispa
   }
   for (const item of dispatches) {
     if (!isDispatchLive(item.status)) continue;
+    // Rows seeded before equipment_type existed have no field; they are bracing.
+    if (equipment !== "all" && (item.equipment_type ?? "bracing") !== equipment) continue;
     const tab = tabForDispatch(item);
     board[tab].push({
       key: `dispatch-${item.id}`, kind: "dispatch", id: item.id,
@@ -90,7 +102,8 @@ export function RentalsBoard({
   onPressRow: (row: BoardRow) => void;
   onViewAll: (tab: BoardTab) => void;
 }) {
-  const board = useMemo(() => buildRentalsBoard(rentals, dispatches), [rentals, dispatches]);
+  const [equipment, setEquipment] = useState<EquipmentFilter>("all");
+  const board = useMemo(() => buildRentalsBoard(rentals, dispatches, equipment), [rentals, dispatches, equipment]);
   const [tab, setTab] = useState<BoardTab>("on_rent");
   const active = TABS.find((entry) => entry.key === tab)!;
   const rows = board[tab].slice(0, limit);
@@ -104,6 +117,17 @@ export function RentalsBoard({
         <TouchableOpacity onPress={() => onViewAll(tab)} style={styles.headerAction} accessibilityRole="button" testID="rentals-board-view-all">
           <Text style={styles.headerActionText}>View All  →</Text>
         </TouchableOpacity>
+      </View>
+
+      <View style={styles.equipmentRow} role="tablist">
+        {EQUIPMENT_FILTERS.map((entry) => {
+          const selected = entry.key === equipment;
+          return (
+            <TouchableOpacity key={entry.key} onPress={() => setEquipment(entry.key)} style={[styles.equipmentChip, selected && styles.equipmentChipActive]} role="tab" aria-selected={selected} testID={`rentals-board-equipment-${entry.key}`}>
+              <Text style={[styles.equipmentLabel, selected && styles.equipmentLabelActive]}>{entry.label}</Text>
+            </TouchableOpacity>
+          );
+        })}
       </View>
 
       <View style={styles.tabs} role="tablist">
@@ -163,6 +187,11 @@ const styles = StyleSheet.create({
   title: { fontSize: 13, fontWeight: "800", color: colors.ink, letterSpacing: -0.1 },
   headerAction: { marginLeft: "auto", minHeight: 30, justifyContent: "center" },
   headerActionText: { fontSize: 11, fontWeight: "700", color: colors.primary },
+  equipmentRow: { flexDirection: "row", gap: 6, paddingHorizontal: 8, paddingTop: 8 },
+  equipmentChip: { flex: 1, minHeight: 28, paddingHorizontal: 6, paddingVertical: 4, borderRadius: radii.md, borderWidth: 1, borderColor: colors.border, alignItems: "center", justifyContent: "center" },
+  equipmentChipActive: { borderColor: colors.primary, backgroundColor: colors.primarySoft },
+  equipmentLabel: { fontSize: 11, fontWeight: "700", color: colors.inkSecondary },
+  equipmentLabelActive: { color: colors.primary },
   tabs: { flexDirection: "row", gap: 6, padding: 8, borderBottomWidth: 1, borderBottomColor: colors.border },
   tab: { flex: 1, minWidth: 0, minHeight: 44, paddingHorizontal: 8, paddingVertical: 5, borderRadius: radii.md, borderWidth: 1, borderColor: colors.border, justifyContent: "center" },
   tabActive: { borderColor: colors.primary, backgroundColor: colors.primarySoft },

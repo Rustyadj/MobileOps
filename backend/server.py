@@ -14,6 +14,7 @@ import logging
 import math
 import os
 import re
+import secrets
 import sys
 import uuid
 from datetime import datetime, timedelta, timezone, date
@@ -744,6 +745,9 @@ class DispatchTicketComplete(BaseModel):
 class Dispatch(BaseModel):
     id: str = Field(default_factory=gen_id)
     direction: str  # "outbound" | "inbound"
+    # Board filter dimension. Default keeps every pre-existing row correct:
+    # bracing was the only equipment seeded before crankup/tools imports.
+    equipment_type: str = "bracing"  # "bracing" | "crankup" | "tools"
     status: str = "scheduled"
     scheduled_date: Optional[datetime] = None
     customer_name: str
@@ -788,6 +792,7 @@ class Dispatch(BaseModel):
 
 class DispatchCreate(BaseModel):
     direction: str
+    equipment_type: str = "bracing"  # "bracing" | "crankup" | "tools"
     scheduled_date: Optional[datetime] = None
     customer_name: str
     customer_type: str = "company"
@@ -825,6 +830,57 @@ class DispatchAssignUpdate(BaseModel):
     crew: Optional[str] = None
     scheduled_date: Optional[datetime] = None
     notes: Optional[str] = None
+
+
+# --- Reminders sync (POST /api/sync/reminders) ------------------------------
+# One record per reminder-list job, keyed by the same source_key the seed
+# files use. Only fields actually present in the payload are applied on
+# update (model_fields_set), so a sync that doesn't know a field never
+# blanks it. Operator-owned Dispatch fields (lines, rental_id, booking_id,
+# truck/trailer/crew, rental_completed, timestamps) are deliberately absent:
+# reminders are the source of truth for planning data only.
+class ReminderSyncRecord(BaseModel):
+    source_key: str
+    direction: str = "outbound"  # "outbound" | "inbound"
+    equipment_type: str = "bracing"  # "bracing" | "crankup" | "tools"
+    status: str = "scheduled"
+    scheduled_date: Optional[datetime] = None
+    source_date_text: str = ""
+    # False preserves a "?" date from the reminder verbatim; never upgraded
+    # to confirmed by the sync.
+    date_confirmed: bool = True
+    customer_name: str = ""
+    job_site: str = ""
+    job_address: str = ""
+    driver_name: str = ""
+    requirements: List[str] = Field(default_factory=list)
+    status_note: str = ""
+    notes: str = ""
+    raw_text: str = ""
+
+
+class ReminderSyncRequest(BaseModel):
+    records: List[ReminderSyncRecord]
+    # True only when `records` is the complete current reminder snapshot.
+    # Missing-record reporting is gated on it so a partial sync never
+    # reports the rest of the board as missing.
+    complete_snapshot: bool = False
+
+
+REMINDER_SYNC_STATUSES = {
+    DispatchStatus.SCHEDULED,
+    DispatchStatus.ACTIVE_RENTAL,
+    DispatchStatus.READY_FOR_PICKUP,
+    "needs_confirmation",
+}
+# Fields a sync may write on an existing record. `direction` is handled
+# separately because an outbound active_rental flips to inbound, matching
+# seed_dispatch_plans.
+REMINDER_SYNC_FIELDS = (
+    "equipment_type", "status", "scheduled_date", "source_date_text",
+    "date_confirmed", "customer_name", "job_site", "job_address",
+    "driver_name", "requirements", "status_note", "notes", "raw_text",
+)
 
 
 class RentalLine(BaseModel):
@@ -2764,6 +2820,7 @@ async def _set_dispatch_status(doc: dict, new_status: str, user: UserPublic) -> 
 async def list_dispatches(
     direction: Optional[str] = None,
     status: Optional[str] = None,
+    equipment_type: Optional[str] = None,
     rental_id: Optional[str] = None,
     booking_id: Optional[str] = None,
     _: UserPublic = Depends(get_current_user),
@@ -2771,6 +2828,12 @@ async def list_dispatches(
     query: dict = {}
     if direction:
         query["direction"] = direction
+    if equipment_type:
+        # Rows seeded before equipment_type existed have no field; they are
+        # all bracing, so match them under the bracing filter too.
+        query["equipment_type"] = (
+            {"$in": ["bracing", None]} if equipment_type == "bracing" else equipment_type
+        )
     if status:
         query["status"] = status
     if rental_id:
@@ -2793,6 +2856,8 @@ async def get_dispatch(d_id: str, _: UserPublic = Depends(get_current_user)):
 async def create_dispatch(body: DispatchCreate, user: UserPublic = Depends(require_role(Role.foreman))):
     if body.direction not in DISPATCH_FLOWS:
         raise HTTPException(400, "direction must be 'outbound' or 'inbound'")
+    if body.equipment_type not in ("bracing", "crankup", "tools"):
+        raise HTTPException(400, "equipment_type must be 'bracing', 'crankup', or 'tools'")
     if not body.lines:
         raise HTTPException(400, "Dispatch needs at least one equipment line")
     if body.direction == "inbound":
@@ -2886,6 +2951,152 @@ async def create_dispatch(body: DispatchCreate, user: UserPublic = Depends(requi
     if not provisionally_inserted:
         await db.dispatches.insert_one(dispatch.model_dump())
     return dispatch
+
+
+def require_reminders_sync_token(request: Request) -> None:
+    """Bearer-token auth for the reminders sync, fail closed.
+
+    The token lives only in the REMINDERS_SYNC_TOKEN env var on the VPS.
+    Unset/blank disables the endpoint (503) rather than opening it; a wrong
+    or missing bearer is 401. Read per-request so rotation needs no code
+    change. This is intentionally separate from user JWTs: the caller is an
+    automated sync, not a crew account.
+    """
+    expected = os.environ.get("REMINDERS_SYNC_TOKEN", "").strip()
+    if not expected:
+        raise HTTPException(503, "Reminders sync is not configured")
+    auth = request.headers.get("Authorization") or ""
+    presented = auth[7:].strip() if auth.lower().startswith("bearer ") else ""
+    if not presented or not secrets.compare_digest(presented, expected):
+        raise HTTPException(401, "Invalid sync token")
+
+
+@api.post("/sync/reminders")
+async def sync_reminders(body: ReminderSyncRequest, request: Request):
+    """Upsert planning records from the operator's reminder lists.
+
+    Keyed by source_key: new jobs are created planning_only (no inventory
+    movement, same as seed_dispatch_plans), existing planning records get
+    changed fields updated in place — this is what seed files cannot do,
+    since seeding never overwrites. Records missing from a complete
+    snapshot are reported, never deleted or closed: a reminder disappearing
+    may mean the job finished or that it was deleted by mistake, and only
+    the operator decides. Non-planning (real, inventory-backed) dispatches
+    and terminal records are flagged and left untouched.
+    """
+    require_reminders_sync_token(request)
+
+    created: List[str] = []
+    updated: List[dict] = []
+    unchanged: List[str] = []
+    flagged: List[dict] = []
+    seen_keys = set()
+
+    for record in body.records:
+        key = record.source_key.strip()
+        if not key:
+            flagged.append({"source_key": record.source_key, "reason": "empty source_key"})
+            continue
+        if key in seen_keys:
+            flagged.append({"source_key": key, "reason": "duplicate source_key in payload"})
+            continue
+        seen_keys.add(key)
+        if record.direction not in DISPATCH_FLOWS:
+            flagged.append({"source_key": key, "reason": "direction must be 'outbound' or 'inbound'"})
+            continue
+        if record.equipment_type not in ("bracing", "crankup", "tools"):
+            flagged.append({"source_key": key, "reason": "equipment_type must be 'bracing', 'crankup', or 'tools'"})
+            continue
+        if record.status not in REMINDER_SYNC_STATUSES:
+            flagged.append({"source_key": key, "reason": f"unsupported planning status: {record.status}"})
+            continue
+
+        # A delivered outbound job is an active rental on the inbound board,
+        # same lifecycle rule as seed_dispatch_plans.
+        direction = (
+            "inbound"
+            if record.direction == "outbound" and record.status == DispatchStatus.ACTIVE_RENTAL
+            else record.direction
+        )
+        existing = await db.dispatches.find_one({"source_key": key}, {"_id": 0})
+
+        if not existing:
+            plan = Dispatch(
+                **record.model_dump(exclude={"direction"}),
+                source_key=key,
+                direction=direction,
+                planning_only=True,
+                created_by="Reminders sync",
+            )
+            await db.dispatches.insert_one(plan.model_dump())
+            created.append(key)
+            continue
+
+        if not existing.get("planning_only"):
+            flagged.append({"source_key": key, "reason": "matches a non-planning dispatch; left untouched"})
+            continue
+        if existing.get("status") in DispatchStatus.TERMINAL:
+            flagged.append({"source_key": key, "reason": f"record is {existing.get('status')}; left untouched"})
+            continue
+
+        provided = record.model_fields_set
+        changes: dict = {}
+        if "direction" in provided and existing.get("direction") != direction:
+            changes["direction"] = direction
+        for field in REMINDER_SYNC_FIELDS:
+            if field not in provided:
+                continue
+            new_value = getattr(record, field)
+            old_value = existing.get(field)
+            # Mongo round-trips datetimes naive-UTC; compare on equal footing
+            # so an unchanged date doesn't report as an update every sync.
+            if isinstance(new_value, datetime) and isinstance(old_value, datetime):
+                if new_value.replace(tzinfo=None) == old_value.replace(tzinfo=None):
+                    continue
+            elif new_value == old_value:
+                continue
+            changes[field] = new_value
+
+        if not changes:
+            unchanged.append(key)
+            continue
+        changes["updated_at"] = now_utc()
+        await db.dispatches.update_one({"source_key": key}, {"$set": changes})
+        updated.append({
+            "source_key": key,
+            "changed_fields": sorted(f for f in changes if f != "updated_at"),
+        })
+
+    missing: List[dict] = []
+    if body.complete_snapshot:
+        cursor = db.dispatches.find(
+            {"planning_only": True, "source_key": {"$nin": sorted(seen_keys)}},
+            {"_id": 0, "source_key": 1, "customer_name": 1, "status": 1},
+        )
+        async for doc in cursor:
+            if doc.get("status") in DispatchStatus.TERMINAL:
+                continue
+            missing.append({
+                "source_key": doc.get("source_key"),
+                "customer_name": doc.get("customer_name", ""),
+                "status": doc.get("status", ""),
+                "reason": "in app but not in reminders snapshot; verify before closing",
+            })
+
+    return {
+        "created": created,
+        "updated": updated,
+        "unchanged": unchanged,
+        "missing": missing,
+        "flagged": flagged,
+        "counts": {
+            "created": len(created),
+            "updated": len(updated),
+            "unchanged": len(unchanged),
+            "missing": len(missing),
+            "flagged": len(flagged),
+        },
+    }
 
 
 @api.patch("/dispatches/{d_id}/assign", response_model=Dispatch)
@@ -5984,6 +6195,9 @@ async def seed():
     await seed_tool_inventory()
     await seed_dispatch_plans("outbound_plan_seed.json", "outbound", "Bracing Outbound")
     await seed_dispatch_plans("inbound_plan_seed.json", "inbound", "Bracing Inbound")
+    await seed_dispatch_plans("crankup_outbound_plan_seed.json", "outbound", "Crankup Outbound")
+    await seed_dispatch_plans("crankup_inbound_plan_seed.json", "inbound", "Crankup Inbound")
+    await seed_dispatch_plans("tools_outbound_plan_seed.json", "outbound", "Tools Outbound")
     promoted_rentals = await promote_delivered_outbound_plans()
     if promoted_rentals:
         logger.info("Promoted %d delivered outbound plans to Active Rentals", promoted_rentals)

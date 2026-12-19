@@ -1,0 +1,169 @@
+[
+  {
+    "source_key": "crankup-outbound-2026-09-21-carrolton",
+    "scheduled_date": "2026-09-21T12:00:00Z",
+    "source_date_text": "9.21.26?",
+    "date_confirmed": false,
+    "customer_name": "Carrolton",
+    "job_site": "Carrolton (spelling as written)",
+    "status": "active_rental",
+    "equipment_type": "crankup",
+    "requirements": [
+      "25 towers",
+      "50 bases (25 left, 25 right)",
+      "150 ladders",
+      "150 X braces",
+      "50 guard rail posts",
+      "2 flags",
+      "25 tie backs"
+    ],
+    "notes": "316 ft outside / 311 ft inside / 36 ft, from Crandall. 2 bases and 3 ladders possibly short. Mezzanine. Billed 9.22-11.2. 11.3 called off / GG&S moved to Joshua. Identical inbound reminder is the same job's stage - do not duplicate.",
+    "raw_text": "Carrolton / 9.21.26? / 316' Outside / 311 inside / 36' / 25 towers / 50 bases (25 left and 25 right) / 150 ladders / 150 X braces / 50 guard rail posts / 2 Flags / 25 tie backs / from Crandall"
+  },
+  {
+    "source_key": "crankup-outbound-2026-10-04-shawnee-stadium",
+    "scheduled_date": "2026-10-04T12:00:00Z",
+    "source_date_text": "10.4.26?",
+    "date_confirmed": false,
+    "customer_name": "Standard Masonry / Shawnee Stadium",
+    "job_site": "Shawnee",
+    "status": "needs_confirmation",
+    "equipment_type": "crankup",
+    "requirements": [
+      "20 bases",
+      "40 ladders",
+      "50 X braces"
+    ],
+    "notes": "140 ft. From RPC lead; will be leftovers from RPC to pick up. Overlaps Shawnee inbound entries - confirm stage/customer before closing any.",
+    "raw_text": "Standard Masonry / Shawnee Stadium / 10.4.26? / 140' / 20 bases / 40 ladders / 50x braces"
+  },
+  {
+    "source_key": "crankup-outbound-2026-10-28-joshua",
+    "scheduled_date": "2026-10-28T12:00:00Z",
+    "source_date_text": "10.28.26?",
+    "date_confirmed": false,
+    "customer_name": "Joshua crankup",
+    "job_site": "Joshua",
+    "status": "active_rental",
+    "equipment_type": "crankup",
+    "requirements": [
+      "25 towers",
+      "51 bases (25 left, 26 right tentative)",
+      "153 ladders",
+      "156 X braces",
+      "51 guard rail posts",
+      "2 flags",
+      "25 tie backs",
+      "2 extra cables",
+      "Check winches / feet"
+    ],
+    "notes": "354 ft inside. Maybe from Carrolton? Inbound stage reminder 12.8.26? (moves to Red Oak) is the same job - move this record's stage, do not duplicate.",
+    "raw_text": "Joshua 10.28.26? / 354' inside / 25 towers / 51 bases (25 left and 26 right?) / 153 ladders / 156 X braces / 51 guard rail posts / 2 Flags / 25 tie backs / 2 extra cables / check winches / feet etc"
+  },
+  {
+    "source_key": "crankup-outbound-2026-11-11-joshua-short",
+    "scheduled_date": "2026-11-11T12:00:00Z",
+    "source_date_text": "11.11.26",
+    "date_confirmed": true,
+    "customer_name": "Joshua crankup (short)",
+    "job_site": "Joshua",
+    "status": "active_rental",
+    "equipment_type": "crankup",
+    "requirements": [
+      "8 towers",
+      "16 bases (8 left, 8 right)",
+      "48 ladders",
+      "48 X braces",
+      "16 guard rail posts",
+      "2 flags",
+      "8 tie backs",
+      "Check feet"
+    ],
+    "notes": "Short. From Princeton / yard.",
+    "raw_text": "Joshua 11.11.26 / short / (8 towers) / 16 bases / 8 left and 8 right / 48 ladders / 48 X braces / 16 guard rail posts / 2 Flags / 8 tiebacks / check feet etc"
+  },
+  {
+    "source_key": "crankup-outbound-2026-11-30-blue-ridge",
+    "scheduled_date": "2026-11-30T12:00:00Z",
+    "source_date_text": "11.30.26",
+    "date_confirmed": true,
+    "customer_name": "Blue Ridge crankup",
+    "job_site": "Blue Ridge",
+    "status": "active_rental",
+    "equipment_type": "crankup",
+    "requirements": [
+      "30 bases",
+      "90 ladders",
+      "90 X braces (new)",
+      "27 guard rail posts",
+      "3 flags"
+    ],
+    "notes": "Partial, supplemental with traditional frames. From Shawnee, yard & GG&S? Load 1: 14 bases / 45 ladders / 64 X braces / 3 flags. Load 2: 16 bases / 45 ladders / 26 X braces / 2 attachments. Inbound stage reminder 12.22.26? (4 flags, extra winches) is the same job - move this record's stage, do not duplicate.",
+    "raw_text": "Blue Ridge / 11.30.26 / 30 bases / 90 ladders / 90 x braces (new) / 27 GRP / 3 flags /"
+  },
+  {
+    "source_key": "crankup-outbound-2026-12-04-red-oak",
+    "scheduled_date": "2026-12-04T12:00:00Z",
+    "source_date_text": "12.4.26?",
+    "date_confirmed": false,
+    "customer_name": "Red Oak crankup",
+    "job_site": "Red Oak",
+    "status": "needs_confirmation",
+    "equipment_type": "crankup",
+    "requirements": [
+      "35 towers",
+      "70 bases (35 left, 35 right)",
+      "210 ladders (tentative; 280 if 42 ft)",
+      "210 X braces",
+      "68 guard rail posts",
+      "2 flags",
+      "35 tie backs"
+    ],
+    "notes": "494 ft inside, 38 ft to deck - 42 ft ladders or bracing on scaffolding? From Joshua & ? Short 20 bases. From Shawnee? From Carrolton?",
+    "raw_text": "Red Oak 12.4.26? / 494' inside / 35 towers / 70 bases (35 left and 35 right) / 210? ladders (280 if 42') / 210 X braces / 68 guard rail posts / 2 Flags / 35 tie backs / 38' to deck"
+  },
+  {
+    "source_key": "crankup-outbound-2026-12-16-abilene-hs",
+    "scheduled_date": "2026-12-16T12:00:00Z",
+    "source_date_text": "12.16.26?",
+    "date_confirmed": false,
+    "customer_name": "Abilene HS SR crankup",
+    "job_site": "Abilene",
+    "status": "needs_confirmation",
+    "equipment_type": "crankup",
+    "requirements": [
+      "30 towers",
+      "60 bases (30 left, 30 right tentative)",
+      "180 ladders",
+      "150 X braces",
+      "60 guard rail posts",
+      "2 flags",
+      "30 tie backs",
+      "2 extra cables",
+      "Check winches / feet"
+    ],
+    "notes": "423 ft inside, 33 ft to deck. Ladder count conflict in reminder: 180 ladders @ 36 ft / 240 ladders @ 45 ft - confirm. Confirm relation to Abilne HS bracing entry.",
+    "raw_text": "Abilene HS SR 12.16.26?/ 423' inside / 30 towers / 60 bases (30 left and 30 right?) / 180 ladders / 150 X braces / 60 guard rail posts / 2 Flags / 30 tie backs / 2 extra cables / check winches / feet etc / 33' to Deck"
+  },
+  {
+    "source_key": "crankup-outbound-2026-12-18-nevada-unit-j1",
+    "scheduled_date": "2026-12-18T12:00:00Z",
+    "source_date_text": "12.18.26?",
+    "date_confirmed": false,
+    "customer_name": "Nevada Unit J1 crankup (TBD)",
+    "job_site": "Nevada · Community ISD · Unit J1",
+    "status": "needs_confirmation",
+    "equipment_type": "crankup",
+    "requirements": [
+      "12 towers",
+      "24 bases (12 left, 12 right)",
+      "72 ladders",
+      "72 X braces",
+      "24 guard rail posts",
+      "2 flags",
+      "12 tie backs"
+    ],
+    "notes": "TBD, weird access. 137 ft inside / 26 ft outside; 26 ft 8 in, 31 ft & 31 ft off a floor. Needs 72 X braces from yard & 12 tie backs if from Princeton. Same Unit J1 as the Nevada bracing record - separate equipment, confirm both are wanted.",
+    "raw_text": "? TBD Nevada 12.18.26? / Unit J1 / WEIRD ACCESS / Community ISD / 137' inside / 26' outside / 12 towers / 24 bases (12 left and 12 right) / 72 ladders / 72 X braces / 24 guard rail posts / 2 Flags / 12 tie backs"
+  }
+]

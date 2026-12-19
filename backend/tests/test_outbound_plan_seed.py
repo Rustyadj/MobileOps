@@ -18,9 +18,12 @@ def test_outbound_plan_seed_has_all_source_rows_and_stable_keys():
     rows = load_rows()
     keys = [row["source_key"] for row in rows]
 
-    assert len(rows) == 17
+    assert len(rows) == 30
     assert len(keys) == len(set(keys))
     assert all(key.startswith("bracing-outbound-") for key in keys)
+    # Rows appended Dec 2026 carry equipment_type explicitly; older rows
+    # rely on the Dispatch model default ("bracing").
+    assert all(row.get("equipment_type", "bracing") == "bracing" for row in rows)
     assert all(row["customer_name"] for row in rows)
     assert all(row["raw_text"] for row in rows)
 
