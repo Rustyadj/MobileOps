@@ -133,11 +133,17 @@ export const MapCanvas: React.FC<{
       bounds.push([pin.lat, pin.lng]);
     });
 
-    if (center) map.flyTo([center.lat, center.lng], Math.max(map.getZoom(), 13), { duration: 0.5 });
-    else if (bounds.length > 1) map.fitBounds(bounds, { padding: [48, 48], maxZoom: 14 });
-    else if (bounds.length === 1) map.setView(bounds[0], 13);
-    else map.setView([39.8283, -98.5795], 4);
-    window.setTimeout(() => map.invalidateSize(), 0);
+    const fit = () => {
+      map.invalidateSize({ pan: false });
+      if (center) map.flyTo([center.lat, center.lng], Math.max(map.getZoom(), 13), { duration: 0.5 });
+      else if (bounds.length) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 9, animate: false });
+      else map.setView([39.8283, -98.5795], 4);
+    };
+    fit();
+    if (typeof ResizeObserver === "undefined" || !containerRef.current) return;
+    const observer = new ResizeObserver(fit);
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
   }, [center, mapState, pins, selectedId]);
 
   return (
