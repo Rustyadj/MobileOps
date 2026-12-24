@@ -1,3 +1,4 @@
+import { RentalTabs } from "@/src/components/rentals/RentalTabs";
 // Standalone Capacity workspace — demand vs. supply for a selected date.
 // Rented/Booked are computed client-side (mirroring the backend's
 // /bookings/capacity logic) so the table can show them as separate columns;
@@ -103,7 +104,7 @@ export default function CapacityScreen() {
   ];
 
   return (
-    <Screen title="Capacity" subtitle={`Demand vs. supply · ${date}`} back scroll={false} testID="capacity-screen">
+    <Screen title="Forecast" tabs={<RentalTabs active="forecast" />} subtitle={`Demand vs. supply · ${date}`} back scroll={false} testID="capacity-screen">
       <PageToolbar>
         <Input
           value={date}

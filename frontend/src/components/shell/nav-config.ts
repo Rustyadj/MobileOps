@@ -45,7 +45,7 @@ export const SUB_NAV_ITEMS: SubNavItem[] = [
   { key: "rentals-active", label: "Rentals · Active", route: "/(app)/operations/rentals", icon: "location-outline", section: "rentals", testID: "sub-rentals-active" },
   { key: "rentals-history", label: "Rentals · History", route: "/(app)/operations/history", icon: "time-outline", section: "rentals", testID: "sub-rentals-history" },
   { key: "rentals-bookings", label: "Rentals · Bookings", route: "/(app)/operations/bookings", icon: "calendar-outline", section: "rentals", testID: "sub-rentals-bookings" },
-  { key: "rentals-capacity", label: "Rentals · Capacity", route: "/(app)/operations/capacity", icon: "analytics-outline", section: "rentals", testID: "sub-rentals-capacity" },
+  { key: "rentals-capacity", label: "Rentals · Forecast", route: "/(app)/operations/capacity", icon: "analytics-outline", section: "rentals", testID: "sub-rentals-capacity" },
   { key: "rentals-map", label: "Rentals · Map", route: "/(app)/operations/map", icon: "map-outline", section: "rentals", testID: "sub-rentals-map" },
   { key: "inventory-bracing", label: "Inventory · Bracing", route: "/(app)/inventory/bracing", icon: "construct-outline", section: "inventory", testID: "sub-inventory-bracing" },
   { key: "inventory-scaffolding", label: "Inventory · Crankups & Shoring", route: "/(app)/inventory/scaffolding", icon: "grid-outline", section: "inventory", testID: "sub-inventory-scaffolding" },

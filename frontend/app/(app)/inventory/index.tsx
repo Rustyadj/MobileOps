@@ -1,3 +1,5 @@
+import { useLocalSearchParams } from "expo-router";
+import { SectionTabs } from "@/src/components/layout/SectionTabs";
 // Inventory section landing. One sidebar row ("Inventory") opens this; the
 // five primary categories live here as rows, not as sidebar clutter.
 // Every count comes from useEquipmentLedger -> rollupEquipment, the single
@@ -7,7 +9,6 @@ import { View, Text } from "react-native";
 import { Screen } from "@/src/components/Screen";
 import { SectionLabel } from "@/src/components/ui";
 import { ErrorState } from "@/src/components/feedback/ErrorState";
-import { StatusBoard, AvailabilityNote } from "@/src/components/inventory/StatusCounts";
 import { InventoryRowList, UtilityLinks, type InventoryRow } from "@/src/components/inventory/InventorySectionList";
 import { useEquipmentLedger } from "@/src/hooks/use-equipment-ledger";
 import { BRACING_CATEGORIES, SCAFFOLDING_CATEGORIES } from "@/src/utils/inventory-categories";
@@ -17,6 +18,9 @@ const BRACING_KEYS = BRACING_CATEGORIES.map((c) => c.key);
 const SCAFFOLDING_KEYS = SCAFFOLDING_CATEGORIES.map((c) => c.key);
 
 export default function InventoryIndex() {
+  const { view } = useLocalSearchParams<{ view?: string }>();
+  const tab = view === "total" || view === "repairs" ? view : "yard";
+  const field = tab === "yard" ? "atYard" : tab === "total" ? "total" : "repair";
   const ledger = useEquipmentLedger();
   const { equipment, forCategories, forPredicate } = ledger;
 
@@ -40,7 +44,11 @@ export default function InventoryIndex() {
   return (
     <Screen
       title="Inventory"
-      subtitle="Bracing · Crankups/Shoring · Tools · Consumables · ICF Block"
+      tabs={<SectionTabs active={tab} testID="inventory-tabs" tabs={[
+        { key: "yard", label: "Yard", route: "/(app)/inventory" },
+        { key: "total", label: "Total", route: "/(app)/inventory?view=total" },
+        { key: "repairs", label: "Repairs", route: "/(app)/inventory?view=repairs" },
+      ]} />}
       back={false}
       onRefresh={ledger.onRefresh}
       refreshing={ledger.refreshing}
@@ -50,20 +58,19 @@ export default function InventoryIndex() {
         <ErrorState message="Couldn't load the inventory ledger." onRetry={ledger.onRefresh} testID="inventory-index-error" />
       ) : null}
 
-      <SectionLabel>Rental fleet — all bracing, crankups &amp; shoring</SectionLabel>
-      <StatusBoard rollup={rentalFleet} testID="inventory-fleet-status" />
-      <AvailabilityNote />
-
+      <SectionLabel>{tab === "yard" ? "At yard" : tab === "total" ? "Total owned" : "In repair"} · Bracing, crankups &amp; shoring</SectionLabel>
+      <Text style={typo.h3}>{rentalFleet[field]}</Text>
       <View style={{ height: spacing.lg }} />
-      <SectionLabel>Categories</SectionLabel>
-      <InventoryRowList rows={rows} />
+      <InventoryRowList rows={rows.filter(row => tab !== "repairs" || row.rollup).map(row =>
+        row.rollup ? { ...row, rollup: undefined, sub: undefined, quantity: row.rollup[field] } : row
+      )} />
 
       <SectionLabel style={{ marginTop: spacing.lg }}>Inventory tools</SectionLabel>
       <UtilityLinks
         links={[
           { label: "Yard Count", route: "/(app)/inventory/counts", icon: "clipboard-outline", testID: "inventory-utility-counts" },
           { label: "Transfers", route: "/(app)/inventory/transfers", icon: "swap-horizontal-outline", testID: "inventory-utility-transfers" },
-          { label: "Damaged", route: "/(app)/inventory/damaged", icon: "warning-outline", badge: rentalFleet.repair + tools.repair || undefined, testID: "inventory-utility-damaged" },
+          { label: "Manage repairs", route: "/(app)/inventory/damaged", icon: "warning-outline", badge: rentalFleet.repair + tools.repair || undefined, testID: "inventory-utility-damaged" },
           { label: "All Equipment", route: "/(app)/inventory/equipment", icon: "list-outline", testID: "inventory-utility-equipment" },
         ]}
       />
