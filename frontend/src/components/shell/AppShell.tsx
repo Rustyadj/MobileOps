@@ -1,3 +1,4 @@
+import { usePathname } from "expo-router";
 // Responsive application shell.
 // Phone: full-screen content + MobileBottomNav (screens keep their own header).
 // Tablet/desktop: persistent Sidebar + TopBar wrapping the routed Stack.
@@ -14,21 +15,22 @@ import { CommandMenuProvider } from "@/src/context/CommandMenuContext";
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isShellWide } = useBreakpoint();
 
+  const office = usePathname() === "/office";
   return (
     <CommandMenuProvider>
       <View style={styles.root}>
         {isShellWide ? (
           <View style={styles.desktopRow}>
-            <Sidebar />
+            {!office && <Sidebar />}
             <View style={{ flex: 1, minWidth: 0 }}>
-              <TopBar />
+              {!office && <TopBar />}
               <View style={{ flex: 1 }}>{children}</View>
             </View>
           </View>
         ) : (
           <View style={{ flex: 1 }}>
             <View style={{ flex: 1 }}>{children}</View>
-            <MobileBottomNav />
+            {!office && <MobileBottomNav />}
           </View>
         )}
         <CommandMenu />

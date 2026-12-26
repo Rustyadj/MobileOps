@@ -4,7 +4,7 @@
 // pulled from existing endpoints (dashboard/stats, rentals, bookings,
 // equipment, maintenance, bookings/capacity) — no fabricated business data.
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
 import { Screen } from "@/src/components/Screen";
 import { PageBody } from "@/src/components/layout/PageBody";
@@ -80,6 +80,7 @@ const TASK_STATUS_LABEL: Record<string, string> = {
 };
 
 export default function Dashboard() {
+  const { height } = useWindowDimensions();
   const { user } = useAuth();
   const { canEdit } = usePermissions();
   const router = useRouter();
@@ -168,7 +169,7 @@ export default function Dashboard() {
   };
   const pins: Pin[] = useMemo(() => [
     shopPin(site),
-    ...activeRentals.filter((r) => r.lat != null && r.lng != null).map((r) => ({ id: r.id, lat: r.lat!, lng: r.lng!, title: r.customer_type === "homeowner" ? r.job_site || r.customer_name : r.customer_name, subtitle: r.job_address || r.job_site, status: r.status })),
+    ...activeRentals.filter((r) => r.lat != null && r.lng != null && Math.abs(r.lat) <= 90 && Math.abs(r.lng) <= 180 && !!(r.lat || r.lng)).map((r) => ({ id: r.id, lat: r.lat!, lng: r.lng!, title: r.customer_type === "homeowner" ? r.job_site || r.customer_name : r.customer_name, subtitle: r.job_address || r.job_site, status: r.status })),
   ], [activeRentals, site]);
 
   const createManualNextItem = async (input: ManualNextInput) => {
@@ -214,6 +215,27 @@ export default function Dashboard() {
       {loadError ? (
         <ErrorState message={loadError} onRetry={load} testID="dashboard-load-error" />
       ) : null}
+      {isShellWide ? (
+        <TouchableOpacity accessibilityRole="button" onPress={() => router.push("/(app)/office" as any)}
+          style={{ backgroundColor: "#102b40", paddingHorizontal: 18, paddingVertical: 12, flexDirection: "row", justifyContent: "space-between", borderTopLeftRadius: 10, borderTopRightRadius: 10 }}>
+          <Text style={{ color: "white", fontWeight: "700", fontSize: 16 }}>Yard &amp; job sites</Text>
+          <Text style={{ color: "#77ebd0", fontWeight: "700", fontSize: 16 }}>Office display ↗</Text>
+        </TouchableOpacity>
+      ) : null}
+      <View style={[styles.mapRow, { height: Math.max(380, height * 0.56) }, !isShellWide && styles.stackGrid]}>
+        <View style={[styles.mapCell, !isShellWide && styles.mapRowMobile]}>
+        <DashboardMap
+          style={styles.mapFill}
+          pins={pins}
+          missingLocationCount={Math.max(0, activeRentals.length - Math.max(0, pins.length - 1))}
+          onPinPress={(pin) => router.push(pin.status === "shop" ? "/(app)/inventory" as any : `/(app)/operations/rentals?open=${pin.id}` as any)}
+          onOpenMap={() => router.push("/(app)/operations/map" as any)}
+          onRefresh={onRefresh}
+          lastUpdated={lastUpdated}
+          shopAddress={site?.company_address || DEFAULT_SHOP.address}
+        />
+        </View>
+      </View>
       <KpiStrip>
         <KpiTile label="Available inventory" value={String(stats.total_available)} meta={`of ${stats.total_quantity} owned`} icon="layers-outline" tone="success" onPress={() => router.push("/(app)/inventory/equipment" as any)} testID="stat-available-inventory" />
         <KpiTile label="On rent" value={String(stats.total_on_rental)} meta={`${rentalsBoard.on_rent.length} job site${rentalsBoard.on_rent.length === 1 ? "" : "s"} · ${rentalsBoard.going_out.length} going out`} icon="cube-outline" tone="primary" onPress={() => router.push("/(app)/operations/rentals" as any)} testID="stat-on-rental" />
@@ -272,19 +294,7 @@ export default function Dashboard() {
         />
       </View>
 
-      <View style={[styles.mapRow, !isShellWide && styles.stackGrid]}>
-        <View style={[styles.mapCell, !isShellWide && styles.mapRowMobile]}>
-        <DashboardMap
-          style={styles.mapFill}
-          pins={pins}
-          missingLocationCount={Math.max(0, activeRentals.length - Math.max(0, pins.length - 1))}
-          onPinPress={(pin) => router.push(`/(app)/operations/rentals?open=${pin.id}` as any)}
-          onOpenMap={() => router.push("/(app)/operations/map" as any)}
-          onRefresh={onRefresh}
-          lastUpdated={lastUpdated}
-          shopAddress={site?.company_address || DEFAULT_SHOP.address}
-        />
-        </View>
+      <View style={{ height: 260 }}>
         <RecentActivity
           rows={stats.activity}
           onViewAll={onRefresh}
@@ -351,7 +361,7 @@ const styles = StyleSheet.create({
   requestsCellMobile: { flex: 0, height: 300 },
   mapRow: { flexDirection: "row", gap: 10, height: 320, marginBottom: 10 },
   mapCell: { flex: 2, minWidth: 0 },
-  mapRowMobile: { height: 300 },
+  mapRowMobile: { height: 350 },
   mapFill: { flex: 1 },
   stackGrid: { height: "auto", flexDirection: "column" },
   cell: { fontSize: 11.5, color: colors.ink },

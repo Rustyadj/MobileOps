@@ -14,6 +14,7 @@ export type Pin = {
   lng: number;
   title: string;
   subtitle?: string;
+  badge?: string;
   status?: string;
 };
 
@@ -117,7 +118,14 @@ export const MapCanvas: React.FC<{
     pins.forEach((pin) => {
       const selected = pin.id === selectedId;
       const isShop = pin.status === "shop";
-      const marker = L.circleMarker([pin.lat, pin.lng], {
+      const marker = pin.badge ? L.marker([pin.lat, pin.lng], {
+        title: pin.title,
+        zIndexOffset: selected ? 1000 : 0,
+        icon: L.divIcon({
+          className: "office-marker", iconSize: [34, 34], iconAnchor: [17, 17],
+          html: `<div style="background:${selected ? "#bb520e" : isShop ? "#007965" : "#153d66"};color:white;border:3px solid white;border-radius:${isShop ? "8px" : "50%"};box-shadow:0 2px 7px #102b4066;text-align:center;font:700 15px/28px system-ui;box-sizing:border-box;width:34px;height:34px">${escapeHtml(pin.badge)}</div>`,
+        }),
+      }) : L.circleMarker([pin.lat, pin.lng], {
         radius: selected ? 11 : isShop ? 10 : 8,
         color: "#FFFFFF",
         weight: selected ? 4 : 3,
