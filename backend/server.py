@@ -5932,14 +5932,36 @@ def geo_client() -> httpx.AsyncClient:
     return _geo_client
 
 
+# Shared across users: the dashboard map and /office look up the same few
+# town names on every device, so repeat queries are served from memory.
+GEO_CACHE_TTL_S = 7 * 24 * 3600
+GEO_CACHE_MAX = 2000
+_geo_cache: dict[str, tuple[float, List[GeocodeResult]]] = {}
+_geo_lock = asyncio.Lock()
+_geo_last = [0.0]
+
+
 @api.get("/geocode", response_model=List[GeocodeResult])
 async def geocode_address(q: str, _: UserPublic = Depends(get_current_user)):
     """Free-form address → up to 5 candidate coordinates. Uses OpenStreetMap Nominatim."""
     query = (q or "").strip()
     if not query:
         return []
+    key = " ".join(query.lower().split())
+    hit = _geo_cache.get(key)
+    now = datetime.now(timezone.utc).timestamp()
+    if hit and now - hit[0] < GEO_CACHE_TTL_S:
+        return hit[1]
     try:
-        resp = await geo_client().get("/search", params={"q": query, "format": "json", "limit": 5, "addressdetails": 0})
+        # Nominatim's usage policy: max 1 request/second for the whole app.
+        async with _geo_lock:
+            wait = _geo_last[0] + 1.0 - asyncio.get_running_loop().time()
+            if wait > 0:
+                await asyncio.sleep(wait)
+            try:
+                resp = await geo_client().get("/search", params={"q": query, "format": "json", "limit": 5, "addressdetails": 0})
+            finally:
+                _geo_last[0] = asyncio.get_running_loop().time()
         if resp.status_code != 200:
             logger.warning("nominatim %s: %s", resp.status_code, resp.text[:200])
             return []
@@ -5956,6 +5978,10 @@ async def geocode_address(q: str, _: UserPublic = Depends(get_current_user)):
             ))
         except Exception:
             continue
+    # Only successful upstream answers are cached (errors returned above).
+    if len(_geo_cache) >= GEO_CACHE_MAX:
+        _geo_cache.pop(next(iter(_geo_cache)))
+    _geo_cache[key] = (now, out)
     return out
 
 # ----------------------------- Startup seed -------------------------------

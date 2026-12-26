@@ -100,8 +100,8 @@ export default function Office() {
           <Text style={[s.light, narrow && { fontSize: 13 }]}>{label}</Text><Text style={[s.number, narrow && { fontSize: 22 }]}>{value.toLocaleString()}</Text>
         </TouchableOpacity>)}
       </View>
-      <View style={{ flex: narrow ? 0 : 1, flexDirection: narrow ? "column" : "row", gap: narrow ? 10 : 14 }}>
-        <View style={[s.panel, narrow && { flex: 0, height: 360 }]} testID="office-map-panel">
+      <View style={{ ...(narrow ? s.fixed : { flex: 1 }), flexDirection: narrow ? "column" : "row", gap: narrow ? 10 : 14 }}>
+        <View style={[s.panel, narrow && { ...s.fixed, height: 360 }]} testID="office-map-panel">
           <View style={s.row}>
             <Text style={s.bold} testID="office-map-count">Job sites · {pins.length - 1} of {sites.length} on map</Text>
             <TouchableOpacity onPress={() => { reset(); fitAll((v) => v + 1); }} testID="office-fit-all"><Text style={s.link}>Fit all</Text></TouchableOpacity>
@@ -113,7 +113,7 @@ export default function Office() {
             <Text style={s.muted}>{approx ? `${approx} at town centre (approx.)` : "Recorded locations"}</Text>
           </View>
         </View>
-        <View style={[s.panel, !narrow && { flex: 0, flexBasis: sidePanelWidth, width: sidePanelWidth }, narrow && { flex: 0, minHeight: 420 }]}>
+        <View style={[s.panel, !narrow && { flex: 0, flexBasis: sidePanelWidth, width: sidePanelWidth }, narrow && s.fixed]}>
           <View style={s.row}>
             <Text style={s.bold} testID="office-site-count">Open sites · {sites.length}</Text>
             <TouchableOpacity onPress={() => { select(undefined); filter(!missingOnly); }} testID="office-unpinned-toggle">
@@ -171,6 +171,8 @@ const s = StyleSheet.create({
   metric: { flex: 1, backgroundColor: "#17354e", borderRadius: 10, paddingHorizontal: 16, paddingVertical: 10 },
   metricNarrow: { flexBasis: "30%", flexGrow: 1, paddingHorizontal: 10, paddingVertical: 6 },
   number: { fontSize: 30, color: "#80eed0", fontWeight: "700" },
+  // RN-web compiles flex:0 to a 0% basis, which would collapse fixed heights.
+  fixed: { flexGrow: 0, flexShrink: 0, flexBasis: "auto" },
   panel: { flex: 1, minWidth: 0, backgroundColor: "white", borderRadius: 12, overflow: "hidden" },
   row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10, padding: 14, borderBottomWidth: 1, borderBottomColor: "#e4ebef" },
   bold: { fontSize: 17, fontWeight: "700", color: "#102b40" },

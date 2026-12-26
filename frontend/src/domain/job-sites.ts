@@ -93,15 +93,14 @@ function kmFromYard(lat: number, lng: number) {
 }
 
 let queue: Promise<void> = Promise.resolve();
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Serialised (Nominatim allows ~1 req/s) and cached across refreshes. */
+/** One at a time and cached across refreshes; the /geocode proxy itself
+ *  caches answers server-side and keeps Nominatim at <= 1 request/second. */
 function lookupTown(town: string): Promise<{ lat: number; lng: number } | null> {
   if (cache.has(town)) return Promise.resolve(cache.get(town)!);
   const job = queue.then(async () => {
     if (cache.has(town)) return cache.get(town)!;
     const results = await geocodeAddress(`${town}, Texas`);
-    await sleep(1100);
     const hit = results.find((g) => /texas/i.test(g.display_name) && validCoords(g.lat, g.lng) && kmFromYard(g.lat, g.lng) <= MAX_KM_FROM_YARD);
     const value = hit ? { lat: hit.lat, lng: hit.lng } : null;
     // An empty response can be a transient proxy failure; only cache real answers.
