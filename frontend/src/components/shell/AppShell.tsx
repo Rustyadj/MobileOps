@@ -1,7 +1,7 @@
-import { usePathname } from "expo-router";
 // Responsive application shell.
 // Phone: full-screen content + MobileBottomNav (screens keep their own header).
 // Tablet/desktop: persistent Sidebar + TopBar wrapping the routed Stack.
+import { usePathname } from "expo-router";
 import React from "react";
 import { View, StyleSheet } from "react-native";
 import { colors } from "@/src/theme";

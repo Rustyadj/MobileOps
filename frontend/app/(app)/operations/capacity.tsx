@@ -1,8 +1,8 @@
-import { RentalTabs } from "@/src/components/rentals/RentalTabs";
 // Standalone Capacity workspace — demand vs. supply for a selected date.
 // Rented/Booked are computed client-side (mirroring the backend's
 // /bookings/capacity logic) so the table can show them as separate columns;
 // the backend endpoint only returns a combined "committed" figure.
+import { RentalTabs } from "@/src/components/rentals/RentalTabs";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { useLocalSearchParams } from "expo-router";

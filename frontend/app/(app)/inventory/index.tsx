@@ -1,12 +1,12 @@
-import { useLocalSearchParams } from "expo-router";
-import { SectionTabs } from "@/src/components/layout/SectionTabs";
 // Inventory section landing. One sidebar row ("Inventory") opens this; the
 // five primary categories live here as rows, not as sidebar clutter.
 // Every count comes from useEquipmentLedger -> rollupEquipment, the single
 // authoritative read of the backend inventory ledger.
 import { useMemo } from "react";
 import { View, Text } from "react-native";
+import { useLocalSearchParams } from "expo-router";
 import { Screen } from "@/src/components/Screen";
+import { SectionTabs } from "@/src/components/layout/SectionTabs";
 import { SectionLabel } from "@/src/components/ui";
 import { ErrorState } from "@/src/components/feedback/ErrorState";
 import { InventoryRowList, UtilityLinks, type InventoryRow } from "@/src/components/inventory/InventorySectionList";

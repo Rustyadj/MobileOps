@@ -12,25 +12,26 @@ import { MapCanvas, Pin } from "@/src/components/MapCanvas";
 export const DashboardMap: React.FC<{
   pins: Pin[];
   missingLocationCount: number;
+  approxCount?: number;
   onPinPress: (pin: Pin) => void;
   onOpenMap: () => void;
   onRefresh: () => void;
   lastUpdated: Date;
   shopAddress: string;
   style?: StyleProp<ViewStyle>;
-}> = ({ pins, missingLocationCount, onPinPress, onOpenMap, onRefresh, lastUpdated, shopAddress, style }) => {
-  const sites = useMemo(() => Array.from(new Set(pins.map((p) => p.subtitle).filter(Boolean))) as string[], [pins]);
+}> = ({ pins, missingLocationCount, approxCount = 0, onPinPress, onOpenMap, onRefresh, lastUpdated, shopAddress, style }) => {
+  const sites = useMemo(() => Array.from(new Set(pins.filter((p) => p.status !== "shop").map((p) => p.title).filter(Boolean))) as string[], [pins]);
   const [siteFilter, setSiteFilter] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const filteredPins = siteFilter ? pins.filter((p) => p.subtitle === siteFilter) : pins;
+  const filteredPins = siteFilter ? pins.filter((p) => p.status === "shop" || p.title === siteFilter) : pins;
 
   return (
     <View style={[styles.panel, style]} testID="dashboard-map-panel">
       <View style={styles.header}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 7, flex: 1, minWidth: 0 }}>
           <Ionicons name="map-outline" size={16} color={colors.inkSecondary} />
-          <Text style={styles.title} numberOfLines={1}>Live Rental Map</Text>
+          <Text style={styles.title} numberOfLines={1}>Job Sites Map</Text>
           <View style={styles.liveDot} />
           <Text style={styles.liveText}>Live</Text>
         </View>
@@ -69,7 +70,7 @@ export const DashboardMap: React.FC<{
       <View style={styles.footer}>
         <Text style={[styles.footerText, { flex: 1 }]} numberOfLines={1}>Shop / Yard · {shopAddress}</Text>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <Text style={styles.footerText}>{Math.max(0, pins.length - 1)} rentals · {missingLocationCount} missing · {lastUpdated.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</Text>
+          <Text style={styles.footerText}>{Math.max(0, pins.length - 1)} sites{approxCount ? ` (${approxCount} approx.)` : ""} · {missingLocationCount} unpinned · {lastUpdated.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}</Text>
           <TouchableOpacity onPress={onRefresh} testID="dashboard-map-refresh">
             <Ionicons name="refresh" size={13} color={colors.inkSecondary} />
           </TouchableOpacity>

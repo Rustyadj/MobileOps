@@ -31,6 +31,7 @@ import { usePermissions } from "@/src/hooks/use-permissions";
 import { DEFAULT_SHOP, shopPin, SiteWithShop } from "@/src/config/shop-location";
 import { colors, spacing } from "@/src/theme";
 import { isBookingActive, isDispatchLive, isRentalReturned } from "@/src/domain/status";
+import { buildJobSites, sitePins, useLocatedSites } from "@/src/domain/job-sites";
 
 type Stats = {
   total_quantity: number;
@@ -167,10 +168,13 @@ export default function Dashboard() {
     on_rent: "/(app)/operations/rentals", going_out: "/(app)/operations/outbound",
     pickups: "/(app)/operations/inbound", verify: "/(app)/operations/inbound",
   };
-  const pins: Pin[] = useMemo(() => [
-    shopPin(site),
-    ...activeRentals.filter((r) => r.lat != null && r.lng != null && Math.abs(r.lat) <= 90 && Math.abs(r.lng) <= 180 && !!(r.lat || r.lng)).map((r) => ({ id: r.id, lat: r.lat!, lng: r.lng!, title: r.customer_type === "homeowner" ? r.job_site || r.customer_name : r.customer_name, subtitle: r.job_address || r.job_site, status: r.status })),
-  ], [activeRentals, site]);
+  // Every open job site (on rent, pickups, going out) — not only ledger
+  // rentals, which are empty while jobs are tracked as planning dispatches.
+  const jobSites = useLocatedSites(useMemo(() => buildJobSites(rentals as any, dispatches as any), [rentals, dispatches]));
+  const pins: Pin[] = useMemo(() => [shopPin(site), ...sitePins(jobSites)], [jobSites, site]);
+  const unpinnedSites = jobSites.filter((s) => s.lat == null).length;
+  const approxSites = jobSites.filter((s) => s.approx).length;
+  const kindById = useMemo(() => new Map(jobSites.map((s) => [s.id, s.kind])), [jobSites]);
 
   const createManualNextItem = async (input: ManualNextInput) => {
     const created = await api<ManualNextItem>("/dashboard/items", { method: "POST", body: JSON.stringify(input) });
@@ -227,8 +231,11 @@ export default function Dashboard() {
         <DashboardMap
           style={styles.mapFill}
           pins={pins}
-          missingLocationCount={Math.max(0, activeRentals.length - Math.max(0, pins.length - 1))}
-          onPinPress={(pin) => router.push(pin.status === "shop" ? "/(app)/inventory" as any : `/(app)/operations/rentals?open=${pin.id}` as any)}
+          missingLocationCount={unpinnedSites}
+          approxCount={approxSites}
+          onPinPress={(pin) => router.push((pin.status === "shop" ? "/(app)/inventory"
+            : kindById.get(pin.id) === "dispatch" ? `/(app)/operations/dispatch?open=${encodeURIComponent(pin.id)}`
+            : `/(app)/operations/rentals?open=${encodeURIComponent(pin.id)}`) as any)}
           onOpenMap={() => router.push("/(app)/operations/map" as any)}
           onRefresh={onRefresh}
           lastUpdated={lastUpdated}
