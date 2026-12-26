@@ -16,6 +16,7 @@ export type InventoryRow = {
   sub?: string;
   route: string;
   icon: React.ComponentProps<typeof Ionicons>["name"];
+  quantity?: number;
   rollup?: InventoryRollup;
   testID: string;
 };
@@ -31,6 +32,7 @@ export const InventoryRowList: React.FC<{ rows: InventoryRow[]; emptyLabel?: str
           <View style={{ flex: 1, minWidth: 0 }}>
             <View style={styles.titleRow}>
               <Text style={styles.label} numberOfLines={1}>{row.label}</Text>
+              {row.quantity != null ? <Text style={[typo.h3, { marginRight: 8 }]}>{row.quantity}</Text> : null}
               <Ionicons name="chevron-forward" size={16} color={colors.inkMuted} />
             </View>
             {row.sub ? <Text style={styles.sub} numberOfLines={1}>{row.sub}</Text> : null}

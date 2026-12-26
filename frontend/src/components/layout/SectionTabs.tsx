@@ -1,5 +1,5 @@
 // In-page section tab bar. This is how a major sidebar section exposes its
-// sub-workflows (Rentals -> Inbound/Outbound/Active/History) WITHOUT adding
+// sub-workflows (Rentals -> Active/Outbound/Inbound/Forecast) WITHOUT adding
 // duplicate rows to the sidebar. Horizontal, scrollable on narrow screens,
 // with an optional count badge per tab.
 import React from "react";
@@ -42,10 +42,10 @@ export const SectionTabs: React.FC<{ tabs: SectionTab[]; active: string; testID?
 
 const styles = StyleSheet.create({
   wrap: { borderBottomWidth: 1, borderBottomColor: colors.border, backgroundColor: colors.bg },
-  row: { gap: spacing.xs, paddingHorizontal: spacing.md, alignItems: "flex-end" },
+  row: { gap: spacing.xs, paddingHorizontal: spacing.xs, alignItems: "flex-end" },
   tab: {
     flexDirection: "row", alignItems: "center", gap: 6,
-    height: 42, paddingHorizontal: 14,
+    height: 44, paddingHorizontal: 8,
     borderBottomWidth: 2, borderBottomColor: "transparent",
   },
   tabActive: { borderBottomColor: colors.primary },

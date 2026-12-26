@@ -57,20 +57,22 @@ export const MapCanvas: React.FC<{
   style?: any;
 }> = ({ pins, onPinPress, onMapPress, center, selectedId, style }) => {
   const mapRef = useRef<any>(null);
+  const [ready, setReady] = useState(false);
+  const [size, setSize] = useState("");
 
   useEffect(() => {
-    if (!mapRef.current || Platform.OS === "web") return;
+    if (!ready || !size || !mapRef.current || Platform.OS === "web") return;
     if (center) {
       mapRef.current.animateToRegion({ latitude: center.lat, longitude: center.lng, latitudeDelta: 0.08, longitudeDelta: 0.08 }, 350);
-    } else if (pins.length > 1) {
+    } else if (pins.some(pin => pin.lat !== pins[0].lat || pin.lng !== pins[0].lng)) {
       mapRef.current.fitToCoordinates(
         pins.map((pin) => ({ latitude: pin.lat, longitude: pin.lng })),
-        { edgePadding: { top: 64, right: 64, bottom: 64, left: 64 }, animated: true },
+        { edgePadding: { top: 64, right: 64, bottom: 64, left: 64 }, animated: false },
       );
-    } else if (pins.length === 1) {
-      mapRef.current.animateToRegion({ latitude: pins[0].lat, longitude: pins[0].lng, latitudeDelta: 0.1, longitudeDelta: 0.1 }, 350);
+    } else if (pins.length > 0) {
+      mapRef.current.animateToRegion({ latitude: pins[0].lat, longitude: pins[0].lng, latitudeDelta: 1, longitudeDelta: 1 }, 350);
     }
-  }, [center, pins]);
+  }, [center, pins, ready, size]);
 
   if (Platform.OS === "web" || !MapView) {
     return (
@@ -107,13 +109,13 @@ export const MapCanvas: React.FC<{
   const initial =
     center
       ? { latitude: center.lat, longitude: center.lng, latitudeDelta: 0.1, longitudeDelta: 0.1 }
-      : pins.length > 0
-      ? { latitude: pins[0].lat, longitude: pins[0].lng, latitudeDelta: 0.5, longitudeDelta: 0.5 }
       : DEFAULT_REGION;
 
   return (
     <MapView
       ref={mapRef}
+      onMapReady={() => setReady(true)}
+      onLayout={({ nativeEvent: { layout } }: any) => setSize(layout.width && layout.height ? `${layout.width}x${layout.height}` : "")}
       provider={PROVIDER_DEFAULT}
       style={[{ flex: 1 }, style]}
       initialRegion={initial}
